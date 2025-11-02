@@ -3,9 +3,9 @@ from pages.redirects_page import RedirectsPage
 import urls
 
 
-@allure.title('Тесты на проверку редиректов')
 class TestRedirects:
 
+    @allure.title('Тест на проверку редиректа на главную')
     def test_redirect_to_main_page(self, driver):
         redirects_page = RedirectsPage(driver)
         redirects_page.open_url(urls.order_page_url)
@@ -13,6 +13,7 @@ class TestRedirects:
         redirects_page.click_to_logo_scooter()
         assert redirects_page.find_title_on_main_page()
 
+    @allure.title('Тест на проверку редиректа на другую вкладку послке тапа на лого Яндекс')
     def test_redirect_yandex_image(self, driver):
         redirects_page = RedirectsPage(driver)
         redirects_page.click_to_logo_yandex()

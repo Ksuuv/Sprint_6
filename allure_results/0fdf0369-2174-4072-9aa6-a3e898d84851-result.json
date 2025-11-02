@@ -1,1 +1,0 @@
-{"name": "test_questions[3]", "status": "skipped", "parameters": [{"name": "num", "value": "3"}], "start": 1762016847627, "stop": 1762016847627, "uuid": "9cf51de0-9a5d-4e88-833d-b85263a3c410", "testCaseId": "3905b8e7f44b992f4a45dd00f0666ef0", "fullName": "test.test_main_page.TestMainPage#test_questions", "titlePath": ["test", "test_main_page.py", "TestMainPage"]}

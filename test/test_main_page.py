@@ -4,9 +4,9 @@ from pages.main_page import MainPage
 from data import AnswersData
 
 
-@allure.title('Тесты на проверку ответов на главной')
 class TestMainPage:
 
+    @allure.title('Тесты на проверку ответов на главной')
     @pytest.mark.parametrize('num', [0, 1, 2, 3, 4, 5, 6, 7])
     def test_questions(self, driver, num):
         main_page = MainPage(driver)

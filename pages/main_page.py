@@ -19,8 +19,3 @@ class MainPage(BasePage):
     def check_answer(self, num, my_text):
         text = self.get_answer_text(num)
         return text == my_text
-    
-    @allure.step('Скролл к вопросу номер 8')
-    def scroll_to_last_q(self):
-        element = self.driver.find_element(*MainPageLocators.ACCORDION_HEAD_8)
-        self.driver.execute_script("arguments[0].scrollIntoView();", element)

@@ -2,6 +2,8 @@ import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as ec
 from locators.general_locators import GeneralLocators
+from locators.main_page_locators import MainPageLocators
+from locators.redirects_locators import RedirectsLocators
 
 
 class BasePage():
@@ -53,3 +55,16 @@ class BasePage():
     def click_to_cookies_btn(self):
         self.wait.until(ec.visibility_of_element_located(GeneralLocators.BTN_APPLY_COOKIES))
         self.driver.find_element(*GeneralLocators.BTN_APPLY_COOKIES).click()
+
+    @allure.step('Скролл главной к вопросу номер 8')
+    def scroll_to_last_q(self):
+        element = self.driver.find_element(*MainPageLocators.ACCORDION_HEAD_8)
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+
+    @allure.step('Клик на лого Скутер в хедере')
+    def click_to_scooter(self):
+        self.driver.find_element(*RedirectsLocators.IMG_LOGO_SCOOTER).click()
+
+    @allure.step('Клик на лого Яндекс в хедере')
+    def click_to_yandex(self):
+        self.driver.find_element(*RedirectsLocators.IMG_LOGO_YANDEX).click()
